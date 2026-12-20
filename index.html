@@ -265,12 +265,107 @@
       text-align: center;
     }
 
+    /* Volunteer Sign-Up Form */
+    .signup-form {
+      max-width: 620px;
+      margin: 2rem auto 0;
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem;
+      text-align: left;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: #1a202c;
+      background-color: var(--white);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(20, 40, 75, 0.12);
+    }
+
+    .hp-field {
+      display: none !important;
+    }
+
+    .form-submit {
+      width: 100%;
+      background-color: var(--navy);
+      color: var(--white);
+      border: none;
+      padding: 0.85rem 1.5rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .form-submit:hover {
+      background-color: var(--navy-dark);
+    }
+
+    .form-submit:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .form-status {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+
+    .form-status.success {
+      display: block;
+      color: #166534;
+    }
+
+    .form-status.error {
+      display: block;
+      color: #991b1b;
+    }
+
     .contact-links {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
       gap: 1.5rem;
-      margin-top: 1.5rem;
+      margin-top: 1.75rem;
     }
 
     .contact-pill {
@@ -336,6 +431,14 @@
       nav {
         gap: 0.85rem;
         font-size: 0.9rem;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .signup-form {
+        padding: 1.5rem;
       }
     }
   </style>
@@ -423,9 +526,59 @@
       <div class="section-header" style="margin-bottom: 1.5rem;">
         <h2>Get Involved</h2>
         <p>
-          Want to volunteer, host a conversation, or learn more about what we're building in our community? Reach out directly:
+          Want to volunteer, host a conversation, or learn more about what we're building in our community? Sign up below or reach out directly:
         </p>
       </div>
+
+      <form id="volunteer-form" class="signup-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Name *</label>
+            <input type="text" id="name" name="name" required placeholder="Your full name" />
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required placeholder="you@example.com" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone (optional)</label>
+            <input type="tel" id="phone" name="phone" placeholder="(636) 555-0123" />
+          </div>
+          <div class="form-group">
+            <label for="city">City / Area</label>
+            <input type="text" id="city" name="city" placeholder="Festus, Crystal City, etc." />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="interest">How would you like to help?</label>
+          <select id="interest" name="interest">
+            <option value="Keep me informed">Keep me informed</option>
+            <option value="Volunteer / Canvass">Volunteer / Canvass</option>
+            <option value="Host a conversation">Host a conversation</option>
+            <option value="Attend a local meeting">Attend a local meeting</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Anything else you'd like to share? (optional)</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Questions, ideas, or best way to reach you..."></textarea>
+        </div>
+
+        <!-- Hidden honeypot field to catch basic spam bots -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <button type="submit" id="submit-btn" class="form-submit">Join Jeffco Rising</button>
+        <p id="form-status" class="form-status"></p>
+      </form>
+
       <div class="contact-links">
         <a href="mailto:jeffcorising@gmail.com" class="contact-pill">jeffcorising@gmail.com</a>
         <!-- TODO: Replace with your live Facebook Page URL once available -->
@@ -442,10 +595,4 @@
       </div>
       <p>Festus, Jefferson County, Missouri</p>
       <div class="footer-links">
-        <a href="mailto:jeffcorising@gmail.com">jeffcorising@gmail.com</a>
-      </div>
-    </div>
-  </footer>
-
-</body>
-</html>
+        <a
