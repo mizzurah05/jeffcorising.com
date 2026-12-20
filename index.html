@@ -579,6 +579,9 @@
           <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
         </div>
 
+        <!-- Hidden timestamp for 2-second bot trap -->
+        <input type="hidden" id="form_loaded_at" name="form_loaded_at" value="" />
+
         <button type="submit" id="submit-btn" class="form-submit">Join Jeffco Rising</button>
         <p id="form-status" class="form-status"></p>
       </form>
@@ -610,6 +613,10 @@
     const iframe = document.getElementById("hidden_iframe");
     const statusEl = document.getElementById("form-status");
     const submitBtn = document.getElementById("submit-btn");
+    const loadedAtInput = document.getElementById("form_loaded_at");
+
+    // Stamp load time for the 2-second bot check
+    loadedAtInput.value = Date.now();
 
     form.addEventListener("submit", () => {
       submitted = true;
@@ -623,6 +630,7 @@
       if (!submitted) return;
       submitted = false;
       form.reset();
+      loadedAtInput.value = Date.now();
       submitBtn.disabled = false;
       submitBtn.textContent = "Join Jeffco Rising";
       statusEl.textContent = "Thanks for signing up! We'll be in touch soon.";
